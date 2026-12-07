@@ -100,6 +100,16 @@
     <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)build\BAUERGROUP.Shared.snk</AssemblyOriginatorKeyFile>
     <SignAssembly Condition="Exists('$(AssemblyOriginatorKeyFile)')">true</SignAssembly>
   </PropertyGroup>
+  <PropertyGroup Label="UnsignedPackageValidation" Condition="'$(GITHUB_EVENT_NAME)' == 'pull_request'">
+    <!-- Pull request builds may run without the signing key (Dependabot runs get no
+         Actions secrets), and the unsigned fallback pack cannot match the strong-name
+         identity of the signed baseline package: CP0003 (public key token mismatch).
+         Suppress only that identity check, and only for pull_request events. Keyed on
+         the event and not on SignAssembly: CI packs do not set SignAssembly here, so a
+         SignAssembly condition would also silence CP0003 for releases, where it is the
+         check that stops an unsigned package from being published. -->
+    <NoWarn>$(NoWarn);CP0003</NoWarn>
+  </PropertyGroup>
   <PropertyGroup Label="SourceLink">
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
