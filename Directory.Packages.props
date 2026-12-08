@@ -56,8 +56,8 @@
          the classic adapter in xunit.runner.visualstudio. Same approach as
          OT-Shared-Industrial-NET. Revert to plain xunit.v3 once the shared
          workflow can drive MTP. -->
-    <PackageVersion Include="xunit.v3.mtp-off" Version="4.0.3" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageVersion Include="xunit.v3.mtp-off" Version="4.0.4" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <!-- FluentAssertions >= 8.0 has a commercial license (Xceed). 7.2.x is the last
          Apache-2.0 line; AwesomeAssertions (community fork) is drop-in-compatible.
          Dependabot ignores >= 8. -->
