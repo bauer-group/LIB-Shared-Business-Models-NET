@@ -12,7 +12,9 @@
 # Required Secrets:
 # - NUGET_USER: nuget.org profile name of the user who created the Trusted
 #   Publishing policy (owner bauer-group, repository LIB-Shared-Business-Models-NET, workflow file
-#   dotnet-release.yml) - no NUGET_API_KEY, the key is minted per run
+#   dotnet-release.yml) - no NUGET_API_KEY, the key is minted per run. An
+#   Actions secret (org or repo); without it the nuget-preflight job stops the
+#   release before anything is tagged.
 # - DOTNET_SIGNKEY_BASE64: Base64-encoded SNK key for assembly signing
 # =============================================================================
 
@@ -67,11 +69,37 @@ jobs:
     secrets: inherit
 
   # ============================================
+  # NuGet.org Publishing Preflight (release events)
+  # ============================================
+  # publish-nuget-org needs NUGET_USER, but it runs only after semantic-release
+  # has tagged the version and GitHub Packages has it. Without the secret that
+  # leaves a version that never reaches nuget.org. Checked before the release
+  # instead: a missing secret releases nothing.
+  nuget-preflight:
+    name: 🔐 NuGet.org Preflight
+    if: |
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: 🔍 Check NUGET_USER
+        env:
+          NUGET_USER: ${{ secrets.NUGET_USER }}
+        run: |
+          if [ -z "$NUGET_USER" ]; then
+            echo "::error title=NUGET_USER is not set::The nuget.org push (Trusted Publishing) needs the Actions secret NUGET_USER - the nuget.org profile name of the user who created the Trusted Publishing policy. Nothing is released until it is set; see the header of dotnet-release.yml."
+            exit 1
+          fi
+          echo "NUGET_USER is set"
+
+  # ============================================
   # Semantic Release (only on main branch push)
   # ============================================
   release:
     name: 📦 Create Release
-    needs: validate
+    needs: [validate, nuget-preflight]
     if: |
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       github.event_name == 'workflow_dispatch'
