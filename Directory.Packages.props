@@ -22,12 +22,12 @@
   </PropertyGroup>
 
   <ItemGroup Label="Build &amp; Source Link">
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
     <PackageVersion Include="PolySharp" Version="1.17.1" />
   </ItemGroup>
 
   <ItemGroup Label="Analyzers">
-    <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.100" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" />
     <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
     <PackageVersion Include="Roslynator.Analyzers" Version="5.0.1" />
   </ItemGroup>
@@ -46,7 +46,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Testing (test projects arrive in step 2)">
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <!-- xunit.v3 4.x defaults to Microsoft.Testing.Platform 2.x, whose MSBuild
          target hard-errors under the .NET 10 SDK ("Testing with VSTest target is
          no longer supported"). The shared dotnet-build.yml in
